@@ -8,112 +8,178 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before first paint so the page never flashes the other one.
+    try { if (localStorage.getItem('pafg-theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+  </script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container" aria-label="Main">
-      <a class="brand" href="#top">PAFG</a>
+      <a class="brand" href="#home"><img class="brand-emblem" src="images/emblem.png" alt="" width="40" height="46">PAFG</a>
       <ul class="nav-links">
-        <li><a href="#stand">What We Stand For</a></li>
-        <li><a href="#how">How We Go About It</a></li>
-        <li><a class="btn btn-small" href="#join">Join</a></li>
+        <li><a class="tab" href="#home">Home</a></li>
+        <li><a class="tab" href="#programs">Programs</a></li>
+        <li><a class="tab" href="#donate">Donate</a></li>
+        <li><a class="tab" href="#contact">Contact<span class="tab-extra">&nbsp;Us</span></a></li>
+        <li class="tab-indicator" aria-hidden="true"></li>
       </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch to light theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="btn btn-small nav-join" href="https://docs.google.com/forms/d/e/1FAIpQLSfqOCoaCcdcc63vgxz0F2Sxmkc4pJE4p2VCh5QFn-487q8mCg/viewform" target="_blank" rel="noopener">Join</a>
     </nav>
     <div class="flag-bar" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="eyebrow">Pan-African Freedom Guard</p>
-        <h1>Define.<br><span class="accent-red">Develop.</span><br><span class="accent-green">Defend.</span></h1>
-        <p class="lead">Protecting our communities, teaching knowledge of self, and serving our people with purpose and discipline.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#join">Join the Movement</a>
-          <a class="btn btn-ghost" href="#stand">Our Mission</a>
+  <main>
+    <div class="view" id="home">
+      <section class="hero">
+        <div class="container">
+          <p class="eyebrow">Pan-African Freedom Guard</p>
+          <div class="tagline-row">
+            <h1>Define.<br><span class="accent-red">Develop.</span><br><span class="accent-green">Defend.</span></h1>
+            <img class="hero-emblem" src="images/emblem-large.webp" alt="Pan-African Freedom Guard emblem" width="640" height="739">
+          </div>
+          <p class="lead">Protecting our communities, teaching knowledge of self, and serving our people with purpose and discipline.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#join">Join the Movement</a>
+            <a class="btn btn-ghost" href="#stand">Our Mission</a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="stand" class="section">
-      <div class="container">
-        <p class="section-num">01</p>
-        <h2>What We Stand For</h2>
+      <section id="stand" class="section section-dark">
+        <div class="container">
+          <h2>What We Stand For</h2>
 
-        <div class="mission">
-          <h3>Our Mission</h3>
-          <p>Our mission is to protect our Black communities from those who do or would cause harm, both foreign and domestic, while teaching knowledge of self and serving our people in the most purposeful and meaningful way possible.</p>
+          <div class="mission">
+            <h3>Our Mission</h3>
+            <p>Our mission is to protect our Black communities from those who do or would cause harm, both foreign and domestic, while teaching knowledge of self and serving our people in the most purposeful and meaningful way possible.</p>
+          </div>
+
+          <h3 class="sub">Black Power Directives <span class="muted">(Core Pillars)</span></h3>
+          <div class="pillars">
+            <article class="pillar pillar-red">
+              <h4>Define</h4>
+              <p>To define what is in the interest of Black people.</p>
+            </article>
+            <article class="pillar pillar-black">
+              <h4>Develop</h4>
+              <p>To develop what is in the interest of Black people.</p>
+            </article>
+            <article class="pillar pillar-green">
+              <h4>Defend</h4>
+              <p>To defend what is in the interest of Black people.</p>
+            </article>
+          </div>
+
+          <h3 class="sub">The 10-Point Program</h3>
+          <ol class="program">
+            <li><h4>Freedom</h4><p>We want freedom. We want power to determine the destiny of our Black Community.</p></li>
+            <li><h4>Employment</h4><p>We want full employment for our people.</p></li>
+            <li><h4>End to Exploitation</h4><p>We want an end to the robbery by the Capitalist of our Black Communities.</p></li>
+            <li><h4>Housing</h4><p>We want decent housing, fit for shelter of human beings.</p></li>
+            <li><h4>Education</h4><p>We want education for our people that exposes the true nature of this decadent American society, teaches our true history, and clarifies our role in present-day society.</p></li>
+            <li><h4>Healthcare &amp; Military Service Exemption</h4><p>We want all Black men to be exempt from military service.</p></li>
+            <li><h4>End to Police Brutality</h4><p>We want an immediate end to police brutality and murder of Black people.</p></li>
+            <li><h4>Freedom for Inmates</h4><p>We want freedom for all Black men held in federal, state, county, and city prisons and jails.</p></li>
+            <li><h4>Fair Trials</h4><p>We want all Black people brought to trial to be tried in court by a jury of their peer group or people from their Black communities, as defined by the Constitution of the United States.</p></li>
+            <li><h4>Land, Bread, Housing, Education, Clothing, Justice, and Peace</h4><p>We want land, bread, housing, education, clothing, justice, and peace.</p></li>
+          </ol>
         </div>
+      </section>
 
-        <h3 class="sub">Black Power Directives <span class="muted">(Core Pillars)</span></h3>
-        <div class="pillars">
-          <article class="pillar pillar-red">
-            <h4>Define</h4>
-            <p>To define what is in the interest of Black people.</p>
-          </article>
-          <article class="pillar pillar-black">
-            <h4>Develop</h4>
-            <p>To develop what is in the interest of Black people.</p>
-          </article>
-          <article class="pillar pillar-green">
-            <h4>Defend</h4>
-            <p>To defend what is in the interest of Black people.</p>
-          </article>
+      <section id="join" class="section section-dark">
+        <div class="container join">
+          <h2>Join the Movement</h2>
+          <h3 class="sub">Membership Path &amp; Commitments</h3>
+          <ol class="steps">
+            <li>Submit an Application</li>
+          </ol>
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqOCoaCcdcc63vgxz0F2Sxmkc4pJE4p2VCh5QFn-487q8mCg/viewform" target="_blank" rel="noopener">Submit an Application</a>
         </div>
+      </section>
+    </div>
 
-        <h3 class="sub">The 10-Point Program</h3>
-        <ol class="program">
-          <li><h4>Freedom</h4><p>We want freedom. We want power to determine the destiny of our Black Community.</p></li>
-          <li><h4>Employment</h4><p>We want full employment for our people.</p></li>
-          <li><h4>End to Exploitation</h4><p>We want an end to the robbery by the Capitalist of our Black Communities.</p></li>
-          <li><h4>Housing</h4><p>We want decent housing, fit for shelter of human beings.</p></li>
-          <li><h4>Education</h4><p>We want education for our people that exposes the true nature of this decadent American society, teaches our true history, and clarifies our role in present-day society.</p></li>
-          <li><h4>Healthcare &amp; Military Service Exemption</h4><p>We want all Black men to be exempt from military service.</p></li>
-          <li><h4>End to Police Brutality</h4><p>We want an immediate end to police brutality and murder of Black people.</p></li>
-          <li><h4>Freedom for Inmates</h4><p>We want freedom for all Black men held in federal, state, county, and city prisons and jails.</p></li>
-          <li><h4>Fair Trials</h4><p>We want all Black people brought to trial to be tried in court by a jury of their peer group or people from their Black communities, as defined by the Constitution of the United States.</p></li>
-          <li><h4>Land, Bread, Housing, Education, Clothing, Justice, and Peace</h4><p>We want land, bread, housing, education, clothing, justice, and peace.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <section id="how" class="section section-dark">
-      <div class="container">
-        <p class="section-num">02</p>
-        <h2>How We Go About It</h2>
-        <p class="lead">We pair political education and strict internal discipline with direct, grassroots community survival programs.</p>
-
-        <h3 class="sub">Community Survival Programs</h3>
-        <div class="programs">
-          <article class="card">
-            <p class="card-num">Program 1</p>
-            <h4>PAFG After-School Community &amp; Meal Program</h4>
-            <p class="label">Mission &amp; Purpose</p>
-            <p>Addresses food insecurity among youth, provides a safe and constructive environment after school hours, and instills knowledge of self, political awareness, and academic discipline in our community's children.</p>
-          </article>
-          <article class="card">
-            <p class="card-num">Program 2</p>
-            <h4>PAFG Community Patrol &amp; Police Observation Program <span class="muted">(Copwatch)</span></h4>
-            <p class="label">Mission &amp; Purpose</p>
-            <p>Deters law enforcement misconduct, protects constitutional and civil rights, documents police-citizen interactions in real time, and ensures the safety and dignity of Black and oppressed communities through disciplined, lawful observation and community presence.</p>
-          </article>
+    <div class="view" id="programs">
+      <section class="page-head">
+        <div class="container">
+          <h1>Community Programs</h1>
+          <p class="lead">We pair political education and strict internal discipline with direct, grassroots community survival programs.</p>
         </div>
-      </div>
-    </section>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="programs">
+            <article class="card">
+              <p class="card-num">Program 1</p>
+              <h2>PAFG After-School Community &amp; Meal Program</h2>
+              <p class="label">Mission &amp; Purpose</p>
+              <p>Addresses food insecurity among youth, provides a safe and constructive environment after school hours, and instills knowledge of self, political awareness, and academic discipline in our community's children.</p>
+            </article>
+            <article class="card">
+              <p class="card-num">Program 2</p>
+              <h2>PAFG Community Patrol &amp; Police Observation Program <span class="muted">(Copwatch)</span></h2>
+              <p class="label">Mission &amp; Purpose</p>
+              <p>Deters law enforcement misconduct, protects constitutional and civil rights, documents police-citizen interactions in real time, and ensures the safety and dignity of Black and oppressed communities through disciplined, lawful observation and community presence.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
 
-    <section id="join" class="section">
-      <div class="container join">
-        <p class="section-num">03</p>
-        <h2>Join the Movement</h2>
-        <h3 class="sub">Membership Path &amp; Commitments</h3>
-        <ol class="steps">
-          <li>Submit an Application</li>
-        </ol>
-        <!-- TODO: point this at the real application form or email -->
-        <a class="btn" href="#">Submit an Application</a>
-      </div>
-    </section>
+    <div class="view" id="donate">
+      <section class="page-head">
+        <div class="container">
+          <h1>Donate</h1>
+          <p class="lead">Your donations fund our community survival programs.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="donate">
+            <img class="qr" src="images/cashapp-qr.png" alt="Cash App QR code for $OfficialPAFG" width="300" height="300" loading="lazy">
+            <div>
+              <h2>Give with Cash App</h2>
+              <p>On a computer, scan the code with the Cash App on your phone. On your phone, tap the button to open Cash App.</p>
+              <p class="cashtag">$OfficialPAFG</p>
+              <a class="btn" href="https://cash.app/$OfficialPAFG" target="_blank" rel="noopener">Donate to $OfficialPAFG</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="view" id="contact">
+      <section class="page-head">
+        <div class="container">
+          <h1>Contact Us</h1>
+          <p class="lead">Reach out with questions, to get involved, or to request support from our programs.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <div class="contact-grid">
+            <article class="contact-card contact-red">
+              <h2>Message Us on Instagram</h2>
+              <p>Send us a direct message and a member will get back to you.</p>
+              <a class="btn" href="https://www.instagram.com/panafricanfreedomguard/" target="_blank" rel="noopener"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>@panafricanfreedomguard</a>
+            </article>
+            <article class="contact-card contact-green">
+              <h2>Want to Join?</h2>
+              <p>Fill out the membership application and we'll reach out about next steps.</p>
+              <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfqOCoaCcdcc63vgxz0F2Sxmkc4pJE4p2VCh5QFn-487q8mCg/viewform" target="_blank" rel="noopener">Submit an Application</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -121,10 +187,82 @@
     <div class="container footer-inner">
       <p class="brand">Pan-African Freedom Guard</p>
       <p class="muted">Define. Develop. Defend.</p>
+      <p><a class="footer-ig" href="https://www.instagram.com/panafricanfreedomguard/" target="_blank" rel="noopener" aria-label="PAFG on Instagram"><svg class="ig-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg></a></p>
       <p class="muted small">&copy; <span id="year">2026</span> PAFG</p>
     </div>
   </footer>
 
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Each tab is a .view; the URL hash picks which one shows, so tabs can be linked and the back button works.
+    const views = [...document.querySelectorAll('.view')];
+    const tabs = [...document.querySelectorAll('.tab')];
+    const indicator = document.querySelector('.tab-indicator');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.documentElement.classList.add('has-tabs');
+
+    function moveIndicator(animate, reveal) {
+      const tab = document.querySelector('.tab[aria-current="page"]');
+      if (!tab) return;
+      indicator.classList.toggle('no-anim', !animate);
+      indicator.style.width = tab.offsetWidth + 'px';
+      indicator.style.transform = `translateX(${tab.offsetLeft}px)`;
+      if (reveal) tab.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+
+    function show(animate) {
+      const target = document.getElementById(location.hash.slice(1));
+      const view = (target && target.closest('.view')) || views[0];
+      const switching = !view.classList.contains('is-active');
+      const crossfade = animate && switching && document.startViewTransition && !reduceMotion.matches;
+      const update = () => {
+        views.forEach(v => v.classList.toggle('is-active', v === view));
+        tabs.forEach(t => {
+          if (t.getAttribute('href') === '#' + view.id) t.setAttribute('aria-current', 'page');
+          else t.removeAttribute('aria-current');
+        });
+        if (target && target !== view) target.scrollIntoView();
+        else window.scrollTo(0, 0);
+        // During a crossfade the browser slides the underline itself (it has its own view-transition-name).
+        moveIndicator(animate && !crossfade, animate);
+      };
+      // Crossfade old and new tab in one step so there is never an empty frame between them.
+      if (crossfade) document.startViewTransition(update);
+      else update();
+    }
+
+    addEventListener('hashchange', () => show(true));
+    show(false);
+    // Fonts change tab widths, and the browser's own jump to #donate etc. lands after this script runs.
+    addEventListener('load', () => {
+      moveIndicator(false);
+      const t = document.getElementById(location.hash.slice(1));
+      if (t && t.classList.contains('view')) window.scrollTo(0, 0);
+    });
+    addEventListener('resize', () => moveIndicator(false));
+
+    const themeToggle = document.querySelector('.theme-toggle');
+    const root = document.documentElement;
+    function labelToggle() {
+      themeToggle.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+      const apply = () => {
+        if (next === 'light') root.dataset.theme = 'light';
+        else delete root.dataset.theme;
+        labelToggle();
+      };
+      try { localStorage.setItem('pafg-theme', next); } catch (e) {}
+      if (document.startViewTransition && !reduceMotion.matches) {
+        root.classList.add('theme-switching');
+        document.startViewTransition(apply).finished.finally(() => root.classList.remove('theme-switching'));
+      } else {
+        apply();
+      }
+    });
+    labelToggle();
+  </script>
 </body>
 </html>

@@ -20,6 +20,35 @@
 
   --radius: 4px;
   --max: 1100px;
+
+  /* Theme: dark is the default; [data-theme="light"] swaps these. Header and footer stay dark in both. */
+  color-scheme: dark;
+  --bg: #111111;
+  --surface: #1c1c1c;
+  --surface-line: #3a3a3a;
+  --text: #f2efe8;
+  --heading: #fff;
+  --text-muted: #a8a294;
+  --rule: rgba(242, 239, 232, 0.16);
+  --accent: var(--gold);
+  --tint-red: rgba(200, 16, 46, 0.16);
+  --tint-green: rgba(0, 132, 61, 0.2);
+  --emblem-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f4ee;
+  --surface: #fff;
+  --surface-line: #ddd6c8;
+  --text: #1a1a1a;
+  --heading: #111;
+  --text-muted: #5f5a50;
+  --rule: rgba(17, 17, 17, 0.14);
+  --accent: #8a5a00;
+  --tint-red: rgba(200, 16, 46, 0.08);
+  --tint-green: rgba(0, 132, 61, 0.1);
+  --emblem-shadow: rgba(0, 0, 0, 0.25);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,8 +61,9 @@ body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.6;
-  color: var(--ink);
-  background: var(--paper);
+  color: var(--text);
+  /* Matches the tabs so any gap during a tab switch is invisible. */
+  background: var(--bg);
 }
 
 h1, h2, h3, h4 {
@@ -53,7 +83,7 @@ a { color: inherit; }
   margin-inline: auto;
 }
 
-.muted { color: var(--muted); }
+.muted { color: var(--text-muted); }
 .small { font-size: 0.875rem; }
 
 /* Header */
@@ -94,10 +124,44 @@ a { color: inherit; }
   font-weight: 600;
 }
 
-.nav-links a:not(.btn):hover { color: var(--gold); }
+.nav { gap: var(--space-3); }
+.nav-links { margin-left: auto; }
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links { position: relative; }
+.nav-links a[aria-current="page"] { color: var(--gold); }
+.tab-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: var(--gold);
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tab-indicator.no-anim { transition: none; }
+html:not(.has-tabs) .tab-indicator { display: none; }
 
-@media (max-width: 640px) {
-  .nav-links li:not(:last-child) { display: none; }
+@media (max-width: 760px) {
+  .nav { flex-wrap: wrap; row-gap: 0; padding-top: var(--space-1); }
+  .nav-links {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    gap: var(--space-3);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-join { margin-left: auto; }
+  .tab-extra { display: none; }
 }
 
 .flag-bar {
@@ -129,23 +193,21 @@ a { color: inherit; }
   transition: background 0.15s, border-color 0.15s;
 }
 .btn:hover { background: #a00d25; border-color: #a00d25; }
-.btn:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
 
 .btn-small { min-height: 40px; padding: 0 var(--space-2); }
 
 .btn-ghost {
   background: transparent;
-  border-color: #fff;
+  color: var(--heading);
+  border-color: var(--heading);
 }
-.btn-ghost:hover { background: #fff; color: var(--black); border-color: #fff; }
+.btn-ghost:hover { background: var(--heading); color: var(--bg); border-color: var(--heading); }
 
 /* Hero */
 .hero {
-  background:
-    linear-gradient(135deg, rgba(200, 16, 46, 0.18), transparent 45%),
-    linear-gradient(315deg, rgba(0, 132, 61, 0.22), transparent 50%),
-    var(--black);
-  color: #fff;
+  color: var(--heading);
   padding: var(--space-6) 0;
 }
 
@@ -153,14 +215,29 @@ a { color: inherit; }
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: var(--gold);
+  color: var(--accent);
   margin-bottom: var(--space-2);
 }
 
 .hero h1 {
   font-size: clamp(3rem, 10vw, 6.5rem);
   font-weight: 700;
+  margin: 0;
+}
+
+.tagline-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 6vw, 5rem);
   margin-bottom: var(--space-3);
+}
+.hero-emblem {
+  width: clamp(110px, 26vw, 300px);
+  height: auto;
+  flex: none;
+  margin-left: auto;
+  /* Faint gold rim so the shield's black edge reads against the dark hero. */
+  filter: drop-shadow(0 0 1.5px rgba(232, 179, 60, 0.7)) drop-shadow(0 0 18px rgba(232, 179, 60, 0.18)) drop-shadow(0 14px 28px var(--emblem-shadow));
 }
 
 .accent-red { color: var(--red); }
@@ -182,10 +259,9 @@ a { color: inherit; }
 .section { padding: var(--space-6) 0; }
 
 .section-dark {
-  background: var(--black);
-  color: #f2efe8;
+  background: var(--bg);
+  color: var(--text);
 }
-.section-dark .muted { color: #a8a294; }
 
 .section-num {
   font-family: var(--font-display);
@@ -209,7 +285,7 @@ a { color: inherit; }
 .mission {
   border-left: 6px solid var(--red);
   padding: var(--space-3) var(--space-4);
-  background: #fff;
+  background: var(--surface);
   max-width: 50rem;
 }
 .mission h3 { font-size: 1.25rem; color: var(--red); }
@@ -230,7 +306,7 @@ a { color: inherit; }
 .pillar h4 { font-size: 2rem; margin-bottom: var(--space-1); }
 .pillar p { margin: 0; }
 .pillar-red { background: var(--red); }
-.pillar-black { background: var(--black); }
+.pillar-black { background: var(--surface); color: var(--heading); box-shadow: inset 0 0 0 1px var(--surface-line); }
 .pillar-green { background: var(--green); }
 
 /* 10-Point Program */
@@ -250,7 +326,8 @@ a { color: inherit; }
   grid-template-columns: 3rem 1fr;
   column-gap: var(--space-2);
   padding: var(--space-3) 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--rule);
+  align-content: start;
 }
 
 .program li::before {
@@ -263,7 +340,7 @@ a { color: inherit; }
   line-height: 1;
 }
 
-.program h4 { font-size: 1.125rem; margin-bottom: var(--space-1); }
+.program h4 { font-size: 1.125rem; color: var(--heading); margin-bottom: var(--space-1); }
 .program p { margin: 0; }
 
 /* Survival programs */
@@ -274,7 +351,7 @@ a { color: inherit; }
 }
 
 .card {
-  background: #1c1c1c;
+  background: var(--surface);
   border-top: 6px solid var(--green);
   border-radius: var(--radius);
   padding: var(--space-4) var(--space-3);
@@ -285,18 +362,19 @@ a { color: inherit; }
   font-family: var(--font-display);
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 0.875rem;
 }
 
-.card h4 { font-size: 1.5rem; color: #fff; }
+.card { color: var(--text); }
+.section .card h2 { font-size: 1.5rem; color: var(--heading); margin-bottom: var(--space-2); }
 
 .label {
   font-weight: 600;
   text-transform: uppercase;
   font-size: 0.8125rem;
   letter-spacing: 0.1em;
-  color: #a8a294;
+  color: var(--text-muted);
   margin-bottom: var(--space-1);
 }
 
@@ -322,3 +400,127 @@ a { color: inherit; }
 }
 .footer-inner p { margin: 0 0 var(--space-1); }
 .site-footer .muted { color: #a8a294; }
+
+/* Emblem */
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; }
+.brand-emblem { width: 40px; height: auto; display: block; }
+.site-footer .brand { display: block; }
+
+/* Tabs: without JS every view shows, stacked. */
+.has-tabs .view { display: none; }
+.has-tabs .view.is-active { display: block; }
+
+/* Tab switch: the header stays put, the dark band resizes, and text swaps out then in (never overlapping). */
+.site-header { view-transition-name: site-header; }
+main { view-transition-name: page; }
+.hero, .page-head { view-transition-name: band; }
+.hero > .container, .page-head > .container { view-transition-name: band-text; }
+.tab-indicator { view-transition-name: tab-indicator; }
+
+::view-transition-group(*) { animation-duration: 0.36s; animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* The band's snapshot is only its background (its text has its own name), so stretching it is invisible. */
+::view-transition-old(band) { display: none; }
+::view-transition-new(band) { animation: none; height: 100%; }
+::view-transition-old(page), ::view-transition-old(band-text) { animation: swap-out 0.12s ease-in both; }
+::view-transition-new(page), ::view-transition-new(band-text) { animation: swap-in 0.24s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes swap-out { to { opacity: 0; } }
+@keyframes swap-in { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { .tab-indicator { transition: none; } }
+[id] { scroll-margin-top: 90px; }
+
+/* Every tab is dark top to bottom: one gradient across the whole tab, no light sections. */
+.view {
+  background:
+    linear-gradient(135deg, var(--tint-red), transparent 40%),
+    linear-gradient(315deg, var(--tint-green), transparent 45%),
+    var(--bg);
+  color: var(--text);
+}
+.view:not(#home) .section { padding-top: 0; }
+.view .section-dark { background: transparent; }
+.page-head {
+  color: var(--heading);
+  padding: var(--space-5) 0;
+}
+.page-head h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.page-head .lead { margin: 0; }
+
+/* Donate */
+.donate {
+  display: grid;
+  grid-template-columns: minmax(180px, 300px) 1fr;
+  gap: var(--space-4);
+  align-items: center;
+  max-width: 860px;
+  background: var(--surface);
+  color: var(--text);
+  border-top: 6px solid var(--green);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-3);
+}
+@media (max-width: 600px) {
+  .donate { grid-template-columns: 1fr; gap: var(--space-3); }
+  /* Phone visitors can't scan their own screen, so the Donate button comes first. */
+  .qr { max-width: 180px; order: 2; }
+  #donate .section { padding: var(--space-4) 0; }
+}
+.section .donate h2 { font-size: 1.75rem; color: var(--heading); margin-bottom: var(--space-2); }
+.qr { width: 100%; height: auto; border-radius: 7%; display: block; }
+.cashtag { font-family: var(--font-display); font-size: 1.5rem; color: var(--accent); letter-spacing: 0.04em; }
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--space-3);
+}
+.contact-card {
+  background: var(--surface);
+  color: var(--text);
+  border-top: 6px solid var(--red);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-3);
+}
+.contact-green { border-top-color: var(--green); }
+.section .contact-card h2 { font-size: 1.5rem; color: var(--heading); margin-bottom: var(--space-2); }
+.contact-card .btn { text-transform: none; letter-spacing: 0.02em; max-width: 100%; }
+
+.ig-icon { width: 1.25em; height: 1.25em; margin-right: 0.5em; flex: none; }
+.footer-ig { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: #fff; }
+.footer-ig .ig-icon { width: 28px; height: 28px; margin: 0; }
+.footer-ig:hover { color: var(--gold); }
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .donate,
+:root[data-theme="light"] .contact-card,
+:root[data-theme="light"] .mission { box-shadow: 0 0 0 1px var(--surface-line); }
+
+/* Theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid #444;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); }
+.theme-toggle svg { width: 22px; height: 22px; }
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
+@media (max-width: 760px) {
+  .theme-toggle { margin-left: auto; }
+  .nav-join { margin-left: 0; }
+}
+
+/* Theme switch: only the whole page crossfades, the tab-switch pieces sit this one out. */
+.theme-switching * { view-transition-name: none !important; }
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) { animation-duration: 0.35s; }
